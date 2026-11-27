@@ -1,0 +1,237 @@
+/* Tally of Nations — one palette, no framework, no downloads.
+   Navy #0B1D33, paper cream #F7F3EA, gold #D9A441 for #1 and winners.
+   System type only: Georgia for display, system sans for the rest. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #F7F3EA;
+  color: #0B1D33;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+a { color: #1D4E79; }
+a:hover { color: #0B1D33; }
+
+h1, h2 { font-family: Georgia, "Times New Roman", serif; margin: 0 0 8px; }
+h1 { font-size: 34px; line-height: 1.1; }
+h2 { font-size: 20px; }
+p { margin: 0 0 10px; }
+
+.muted { color: #5A6B7D; }
+.small { font-size: 13px; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.fineprint { font-size: 12px; color: #5A6B7D; margin: 6px 0 0; }
+.more-link { margin: 10px 0 0; font-weight: 700; }
+
+/* Header */
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 24px;
+  background: #0B1D33;
+  color: #F7F3EA;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.wordmark {
+  text-transform: uppercase;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #F7F3EA;
+  text-decoration: none;
+}
+.wordmark::after { content: "."; color: #D9A441; }
+.site-nav { display: flex; gap: 16px; }
+.site-nav a { color: #F7F3EA; text-decoration: none; font-weight: 600; font-size: 15px; }
+.site-nav a:hover { color: #D9A441; }
+#search {
+  margin-left: auto;
+  width: 260px;
+  max-width: 38vw;
+  padding: 8px 12px;
+  border: 1px solid #33506E;
+  border-radius: 6px;
+  background: #12294A;
+  color: #F7F3EA;
+  font-size: 14px;
+}
+#search::placeholder { color: #9DB0C4; }
+
+main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 40px; }
+
+/* Hero */
+.hero { padding: 14px 0 6px; }
+.hero-sub { font-size: 17px; color: #33465C; max-width: 720px; }
+.hero-bar {
+  display: inline-block;
+  margin: 6px 0 4px;
+  padding: 8px 14px;
+  background: #0B1D33;
+  color: #F7F3EA;
+  border-radius: 6px;
+  font-size: 16px;
+}
+.hero-bar strong { color: #D9A441; }
+.source-line { font-size: 14px; color: #5A6B7D; margin: 4px 0 0; }
+
+/* Panels and the home grid */
+.home-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr 1.05fr;
+  gap: 16px;
+  margin-top: 14px;
+}
+.panel {
+  background: #fff;
+  border: 1px solid #E0D9C6;
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-top: 16px;
+}
+.home-grid .panel { margin-top: 0; }
+.panel h2 { font-size: 18px; }
+
+/* Tables */
+.rank-table, .compare-table, .src-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.rank-table th, .rank-table td,
+.compare-table th, .compare-table td,
+.src-table th, .src-table td { padding: 7px 8px; border-bottom: 1px solid #EDE6D6; text-align: left; }
+.rank-table thead th, .compare-table thead th, .src-table thead th {
+  font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: #5A6B7D;
+}
+.rank-table tfoot td { font-weight: 700; background: #F3EDDC; }
+.rank-row.rank-first td { background: #FBF3DC; }
+.rank-row.rank-first .rank-num { color: #9A6E14; font-weight: 800; }
+.rank-num { font-weight: 700; color: #5A6B7D; width: 28px; }
+.rank-table.compact td { padding: 6px 8px; }
+.compare-table td.winner { background: #FBF3DC; font-weight: 800; }
+
+.flag {
+  display: inline-block;
+  min-width: 30px;
+  padding: 2px 5px;
+  background: #0B1D33;
+  color: #F7F3EA;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.5px;
+  vertical-align: 1px;
+}
+.country-link { color: #0B1D33; text-decoration: none; font-weight: 600; }
+.country-link:hover { color: #1D4E79; text-decoration: underline; }
+
+/* Population cards */
+.pop-cards { display: grid; gap: 10px; }
+.pop-card {
+  display: block;
+  background: #F3EDDC;
+  border: 1px solid #E0D9C6;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #0B1D33;
+  text-decoration: none;
+}
+.pop-card:hover { border-color: #D9A441; }
+.pop-rank { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: #5A6B7D; margin: 0; }
+.pop-flag { margin: 4px 0 2px; }
+.pop-flag .flag { min-width: 34px; font-size: 13px; }
+.pop-name { font-family: Georgia, serif; font-size: 18px; font-weight: 700; margin: 0; }
+.pop-value { font-size: 22px; font-weight: 800; margin: 0; }
+.pop-share { font-size: 13px; color: #5A6B7D; margin: 0; }
+
+/* Stories */
+.stories { margin-top: 20px; }
+.story-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.story-list li {
+  background: #fff;
+  border-left: 4px solid #D9A441;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 15px;
+}
+
+/* Indicator index + country grid */
+.index-section, .countries-section { margin-top: 24px; }
+.index-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.index-card {
+  display: block;
+  background: #fff;
+  border: 1px solid #E0D9C6;
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: #0B1D33;
+  text-decoration: none;
+}
+.index-card:hover { border-color: #D9A441; }
+.index-label { font-weight: 700; font-size: 15px; margin: 0; }
+.index-top { font-size: 13px; color: #5A6B7D; margin: 2px 0 0; }
+.index-value { font-size: 22px; font-weight: 800; margin: 2px 0; }
+
+.country-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+.country-card {
+  display: block;
+  background: #fff;
+  border: 1px solid #E0D9C6;
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: #0B1D33;
+  text-decoration: none;
+}
+.country-card:hover { border-color: #D9A441; }
+.country-flag { margin: 0 0 4px; }
+.country-name { font-family: Georgia, serif; font-size: 17px; font-weight: 700; margin: 0; }
+.country-region { font-size: 13px; color: #5A6B7D; margin: 0; }
+.country-nums { font-size: 14px; font-weight: 600; margin: 6px 0 0; }
+
+/* Country page */
+.country-hero { padding: 14px 0 4px; }
+.crumb { font-size: 14px; color: #5A6B7D; margin: 0 0 6px; }
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+.stat-card {
+  background: #fff;
+  border: 1px solid #E0D9C6;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.stat-label { font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: #5A6B7D; margin: 0; }
+.stat-value { font-size: 26px; font-weight: 800; margin: 2px 0; }
+.stat-sub { font-size: 13px; color: #5A6B7D; margin: 0; }
+
+/* Compare pickers */
+.pickers { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.picker { font-size: 14px; font-weight: 600; }
+.picker select { margin-left: 6px; padding: 6px 8px; border: 1px solid #C9BFA6; border-radius: 6px; background: #fff; font-size: 14px; }
+
+/* Page head + footer */
+.page-head { padding: 14px 0 4px; }
+.site-footer { border-top: 2px solid #0B1D33; margin-top: 28px; padding-top: 14px; }
+.judge-line { font-family: Georgia, serif; font-size: 17px; font-weight: 700; }
+
+/* Phone layout */
+@media (max-width: 760px) {
+  .site-header { flex-wrap: wrap; gap: 10px; padding: 10px 14px; }
+  #search { width: 100%; max-width: none; margin-left: 0; }
+  main { padding: 14px 14px 32px; }
+  h1 { font-size: 27px; }
+  .home-grid { grid-template-columns: 1fr; }
+  .story-list { grid-template-columns: 1fr; }
+  .index-grid, .country-grid { grid-template-columns: 1fr 1fr; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .stat-value { font-size: 22px; }
+}
+
+/* Per-panel source tag (Sol review) + methods note + uppercase wordmark. */
+.panel-source { margin: 0 0 10px; font-size: 12px; color: #7A6A45; font-weight: 600; letter-spacing: .02em; }
+.methods { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 28px 0 8px; }
+.methods h2 { font-size: 16px; margin: 0 0 8px; }
+.methods p { margin: 0; font-size: 13.5px; line-height: 1.6; color: #4A4436; }

@@ -1,6 +1,9 @@
 /* Tally of Nations — one palette, no framework, no downloads.
    Navy #0B1D33, paper cream #F7F3EA, gold #D9A441 for #1 and winners.
-   System type only: Georgia for display, system sans for the rest. */
+   System type only: Georgia for display, system sans for the rest.
+   v2: compact hero, findings strip, world map, tools, insight lines,
+   indicator-family colours (Scale navy, Living green, Prices & jobs rust,
+   Change dark gold). */
 
 * { box-sizing: border-box; }
 
@@ -17,8 +20,9 @@ a { color: #1D4E79; }
 a:hover { color: #0B1D33; }
 
 h1, h2 { font-family: Georgia, "Times New Roman", serif; margin: 0 0 8px; }
-h1 { font-size: 34px; line-height: 1.1; }
-h2 { font-size: 20px; }
+h1 { font-size: 28px; line-height: 1.1; }
+h2 { font-size: 19px; }
+h3 { font-size: 15px; margin: 14px 0 6px; }
 p { margin: 0 0 10px; }
 
 .muted { color: #5A6B7D; }
@@ -65,39 +69,66 @@ p { margin: 0 0 10px; }
 }
 #search::placeholder { color: #9DB0C4; }
 
-main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 40px; }
+main { max-width: 1180px; margin: 0 auto; padding: 16px 24px 40px; }
 
-/* Hero */
-.hero { padding: 14px 0 6px; }
-.hero-sub { font-size: 17px; color: #33465C; max-width: 720px; }
+/* Hero — compact in v2 so the map and charts reach the fold */
+.hero { padding: 8px 0 2px; }
+.hero-sub { font-size: 16px; color: #33465C; max-width: 720px; margin-bottom: 6px; }
 .hero-bar {
   display: inline-block;
-  margin: 6px 0 4px;
-  padding: 8px 14px;
+  margin: 2px 0 4px;
+  padding: 6px 12px;
   background: #0B1D33;
   color: #F7F3EA;
   border-radius: 6px;
-  font-size: 16px;
+  font-size: 15px;
 }
 .hero-bar strong { color: #D9A441; }
-.source-line { font-size: 14px; color: #5A6B7D; margin: 4px 0 0; }
+.source-line { font-size: 13px; color: #5A6B7D; margin: 2px 0 0; }
 
-/* Panels and the home grid */
-.home-grid {
+/* Key findings strip */
+.findings {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr 1.05fr;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.finding {
+  background: #fff;
+  border-left: 4px solid #D9A441;
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Panels and the home grids */
+.map-row {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 1fr;
   gap: 16px;
   margin-top: 14px;
+}
+.home-row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
 }
 .panel {
   background: #fff;
   border: 1px solid #E0D9C6;
   border-radius: 10px;
-  padding: 16px 18px;
+  padding: 14px 16px;
   margin-top: 16px;
 }
-.home-grid .panel { margin-top: 0; }
+.map-row .panel, .home-row2 .panel { margin-top: 0; }
 .panel h2 { font-size: 18px; }
+
+/* World map */
+.map-panel svg { display: block; margin-top: 4px; }
+.map-pin { cursor: pointer; }
+.map-pin:hover circle { fill: #1D4E79; }
 
 /* Tables */
 .rank-table, .compare-table, .src-table { width: 100%; border-collapse: collapse; font-size: 15px; }
@@ -130,7 +161,18 @@ main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 40px; }
 .country-link { color: #0B1D33; text-decoration: none; font-weight: 600; }
 .country-link:hover { color: #1D4E79; text-decoration: underline; }
 
-/* Population cards */
+/* Family colour dot (indicator families: Scale navy, Living green,
+   Prices & jobs rust, Change dark gold) */
+.family-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+
+/* Population cards (kept for the home page below the fold) */
 .pop-cards { display: grid; gap: 10px; }
 .pop-card {
   display: block;
@@ -149,15 +191,16 @@ main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 40px; }
 .pop-value { font-size: 22px; font-weight: 800; margin: 0; }
 .pop-share { font-size: 13px; color: #5A6B7D; margin: 0; }
 
-/* Stories */
-.stories { margin-top: 20px; }
-.story-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.story-list li {
-  background: #fff;
+/* Insight line on country pages — one verified reading per country */
+.insight {
+  background: #FBF3DC;
   border-left: 4px solid #D9A441;
   border-radius: 6px;
   padding: 10px 14px;
-  font-size: 15px;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  line-height: 1.5;
+  margin: 10px 0;
 }
 
 /* Indicator index + country grid */
@@ -167,6 +210,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 40px; }
   display: block;
   background: #fff;
   border: 1px solid #E0D9C6;
+  border-top-width: 3px;
   border-radius: 8px;
   padding: 12px 14px;
   color: #0B1D33;
@@ -207,6 +251,21 @@ main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 40px; }
 .stat-value { font-size: 26px; font-weight: 800; margin: 2px 0; }
 .stat-sub { font-size: 13px; color: #5A6B7D; margin: 0; }
 
+/* Tools (CSV download + 2030 projector) */
+.tool-button {
+  display: inline-block;
+  padding: 10px 16px;
+  background: #0B1D33;
+  color: #F7F3EA;
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 15px;
+}
+.tool-button:hover { background: #1D4E79; color: #F7F3EA; }
+.tool-sub { font-family: Georgia, serif; font-size: 16px; }
+.projector-out { font-size: 15px; line-height: 1.5; margin-top: 8px; }
+
 /* Compare pickers */
 .pickers { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
 .picker { font-size: 14px; font-weight: 600; }
@@ -222,16 +281,17 @@ main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 40px; }
   .site-header { flex-wrap: wrap; gap: 10px; padding: 10px 14px; }
   #search { width: 100%; max-width: none; margin-left: 0; }
   main { padding: 14px 14px 32px; }
-  h1 { font-size: 27px; }
-  .home-grid { grid-template-columns: 1fr; }
-  .story-list { grid-template-columns: 1fr; }
+  h1 { font-size: 24px; }
+  .findings { grid-template-columns: 1fr; }
+  .map-row { grid-template-columns: 1fr; }
+  .home-row2 { grid-template-columns: 1fr; }
   .index-grid, .country-grid { grid-template-columns: 1fr 1fr; }
   .stat-grid { grid-template-columns: 1fr 1fr; }
   .stat-value { font-size: 22px; }
 }
 
-/* Per-panel source tag (Sol review) + methods note + uppercase wordmark. */
+/* Per-panel source tag + methods note. */
 .panel-source { margin: 0 0 10px; font-size: 12px; color: #7A6A45; font-weight: 600; letter-spacing: .02em; }
-.methods { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 28px 0 8px; }
+.methods { background: #fff; border: 1px solid #E0D9C6; border-radius: 12px; padding: 18px 20px; margin: 28px 0 8px; }
 .methods h2 { font-size: 16px; margin: 0 0 8px; }
 .methods p { margin: 0; font-size: 13.5px; line-height: 1.6; color: #4A4436; }

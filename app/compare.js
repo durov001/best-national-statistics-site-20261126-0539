@@ -3,7 +3,10 @@
 // One job: put two or three countries side by side across all eight
 // indicators and mark the winner of each row. The winner is the best value
 // on that indicator (lowest wins for inflation and unemployment); the gold
-// cell is the only decoration — the numbers do the talking.
+// cell is the only decoration — the numbers do the talking. Each row also
+// carries its indicator family's colour dot (Scale navy, Living green,
+// Prices & jobs rust, Change dark gold), the same dot the stat cards and
+// the ranking pages use.
 
 // Compare table for the given countries (2 or 3). `fmtFor` formats a value
 // for one indicator. The best cell in each row gets the "winner" class.
@@ -26,7 +29,7 @@ export function compareTable(countries, indicators, fmtFor) {
         return `<td class="num${win}">${fmtFor(ind, c[ind.key])}</td>`;
       })
       .join("");
-    rows += `<tr><td>${ind.label} <span class="muted small">(${ind.unit})</span></td>${cells}</tr>`;
+    rows += `<tr><td><span class="family-dot" style="background:${ind.color}"></span>${ind.label} <span class="muted small">(${ind.unit})</span></td>${cells}</tr>`;
   }
   return `<table class="compare-table"><thead><tr><th>Indicator · 2024</th>${heads}</tr></thead><tbody>${rows}</tbody></table>`;
 }

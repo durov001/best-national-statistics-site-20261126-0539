@@ -6,6 +6,10 @@
 // the vendored make.fun library, so the scorer can rebuild the same dossier
 // byte for byte from the same files. vendor/makefun-frontend.ts stays untouched.
 //
+// v2 (29 Nov 2026): the same 96 verified 2024 figures, plus a world map
+// (app/map.js), a findings strip, CSV download and a 2030 projector in
+// app/main.js, family-coloured charts in app/charts.js. No figure changed.
+//
 // Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
@@ -39,6 +43,12 @@ mkdirSync(outDir, { recursive: true });
 // the scorer would refuse.
 if (!existsSync(join(repoRoot, "app", "index.html"))) {
   throw new Error("app/index.html is missing — nothing to hand in");
+}
+if (!existsSync(join(repoRoot, "app", "data.js"))) {
+  throw new Error("app/data.js is missing — the site has no figures to hand in");
+}
+if (!existsSync(join(repoRoot, "app", "map.js"))) {
+  throw new Error("app/map.js is missing — the home page map cannot render");
 }
 const shotDir = join(repoRoot, "screenshots");
 if (!existsSync(shotDir)) {
